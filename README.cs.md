@@ -12,6 +12,12 @@ počítačem a výstupem Cast.
 - **Obnovení přehrávání po restartu** včetně fronty, rozehrané skladby a její pozice.
 - **Přehrávání hudby přes Chromecast připojený k televizi** jako další zvukový výstup.
 
+## Novinky v 1.0.5
+
+- Fronta zobrazuje srdíčko u oblíbených skladeb a reaguje na změnu hodnocení.
+- ZIP instalátor před instalací zkontroluje systémové závislosti a vypíše příkazy pro chybějící balíčky. D-Bus používá systémový balíček místo kompilace dbus-python přes pip.
+- Instalace a lokální přehrávání ověřené na čistých virtuálních strojích openSUSE Tumbleweed a Debian 13.
+
 ## Novinky v 1.0.4
 
 - AppImage obsahuje yt-dlp 2026.11.23, které opravuje zaznamenané selhání přehrávání YouTube.
@@ -34,14 +40,14 @@ počítačem a výstupem Cast.
 - Dialog O aplikaci s verzí, licencí a odkazy na projekt.
 - Detaily interpretů mají jako výchozí původní pořadí z YouTube Music.
 
-## Instalace desktopové verze 1.0.4
+## Instalace desktopové verze 1.0.5
 
 ### AppImage
 
-Z [GitHub Releases](https://github.com/MiPal666/FelisMusic-Desktop/releases) stáhni `FelisMusic-1.0.4-x86_64.AppImage`, povol spuštění a spusť jej. Python, Qt, GStreamer i Deno jsou přibalené; pro přihlášení je potřeba podporovaný systémový prohlížeč. Ověřeno na Debianu 13.7 (GNOME) a openSUSE Tumbleweed (KDE), včetně Castu a ovládání přes MPRIS/Bluetooth. Kompatibilita se staršími systémy zatím ověřená není.
+Z [GitHub Releases](https://github.com/MiPal666/FelisMusic-Desktop/releases) stáhni `FelisMusic-1.0.5-x86_64.AppImage`, povol spuštění a spusť jej. Python, Qt, GStreamer i Deno jsou přibalené; pro přihlášení je potřeba podporovaný systémový prohlížeč. Ověřeno na Debianu 13.7 (GNOME) a openSUSE Tumbleweed (KDE), včetně Castu a ovládání přes MPRIS/Bluetooth. Kompatibilita se staršími systémy zatím ověřená není.
 
 ```sh
-chmod +x FelisMusic-1.0.4-x86_64.AppImage && ./FelisMusic-1.0.4-x86_64.AppImage
+chmod +x FelisMusic-1.0.5-x86_64.AppImage && ./FelisMusic-1.0.5-x86_64.AppImage
 ```
 
 ### Instalační ZIP
@@ -49,12 +55,22 @@ chmod +x FelisMusic-1.0.4-x86_64.AppImage && ./FelisMusic-1.0.4-x86_64.AppImage
 Instalace, spuštění z nabídky a lokální přehrávání byly ověřeny na
 openSUSE Tumbleweed s KDE a na Debianu 13.7 s GNOME 48.
 
-1. Připrav Python 3 s podporou `venv`, PyGObject a GStreamer 1.0. Na Debianu
+Ostatní distribuce mohou fungovat při splnění závislostí, ale nejsou otestované.
+Instalátor na všech distribucích provádí stejné kontroly; konkrétní příkazy
+pro instalaci balíčků nabízí pro Debian a openSUSE Tumbleweed.
+
+1. Připrav Python 3 s podporou `venv`, systémové PyGObject a dbus-python
+   a GStreamer 1.0 včetně introspekčních dat a audio pluginů. Na Debianu
    balíček `python3-venv` doplní podporu vytvoření virtuálního prostředí.
-2. Připrav Deno 2.3 nebo novější. Na Tumbleweedu byl ověřen systémový RPM
-   balíček a na Debianu uživatelská instalace podle
+   Instalátor závislosti zkontroluje a pro Debian i openSUSE Tumbleweed vypíše
+   příkazy k doplnění chybějících balíčků. Ty spusť samostatně; samotný
+   instalátor FelisMusic spouštěj jako běžný uživatel. Pro dbus-python není
+   potřeba kompilátor.
+2. Připrav Deno 2.3 nebo novější uživatelskou instalací podle
    [návodu Deno](https://docs.deno.com/runtime/getting_started/installation/).
-3. Rozbal `FelisMusic-1.0.4-linux-installer.zip` a ve složce
+   Pokud Deno chybí, instalátor vypíše oficiální instalační příkaz;
+   nepředpokládá dostupnost balíčku v repozitářích distribuce.
+3. Rozbal `FelisMusic-1.0.5-linux-installer.zip` a ve složce
    `FelisMusic-Installer` spusť `bash install.sh` bez `sudo`.
 4. Spusť FelisMusic z nabídky aplikací a přihlas se. Rozbalený adresář můžeš smazat.
 
@@ -113,7 +129,7 @@ Příprava náhodné fronty už nekopíruje celý původní seznam pro každou s
 
 „Přehrát náhodně“ v detailu playlistu i alba zamíchá všechny již načtené přehratelné výskyty lokálně, bez dalšího stahování seznamu a bez serverové náhodné fronty. Duplicity a původní pořadí prohlíženého playlistu zachovává. Stejné lokální zamíchání nyní používají také Oblíbené z hlavního menu po dokončení načítání celého seznamu, se zachováním coveru a řazení prohlížení. Interpret nyní také lokálně míchá svůj načtený seznam skladeb (i při spuštění z Alb/Singlů), bez dalšího stahování a limitu velikosti Mixu. „Zamíchat“ v aktuální frontě nyní také míchá lokálně všechny ostatní výskyty včetně ručně přidaných; aktuální skladba zůstává první, čas/pauza/Repeat pokračují. Funguje i u front bez playlistového ID; Mix/Rádio se nemění.
 
-- Desktop GUI: **1.0.4**
+- Desktop GUI: **1.0.5**
 - Aktuální stav a předání projektu: [STATUS.md](STATUS.md). Základ včetně oprav z 2026-10-24 byl uživatelem přijat jako otestovaný.
 - Aktuální stav bodů 1–11 a pořadí dalších prací do desktopové 1.0: [PLAN.md](PLAN.md).
 - Porovnání funkcí původní CLI a dnešního GUI: [CLI-GUI.md](CLI-GUI.md) (audit 2026-10-26).

@@ -11,20 +11,11 @@ if [[ -e "$install_dir" || -L "$install_dir" || -e "$desktop_file" || -L "$deskt
     exit 1
 fi
 
-if ! python3 -c 'import venv, ensurepip, gi; gi.require_version("Gst", "1.0"); from gi.repository import Gst; Gst.init(None)'; then
-    echo "Install Python 3 with venv/ensurepip, PyGObject and the GStreamer 1.0 introspection bindings for that Python." >&2
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "Install Python 3, then rerun bash install.sh." >&2
     exit 1
 fi
-
-deno_bin="$(command -v deno || printf '%s' "${DENO_INSTALL:-$HOME/.deno}/bin/deno")"
-if ! deno_version="$("$deno_bin" --version 2>/dev/null)" ||
-    [[ ! "$deno_version" =~ ^deno[[:space:]]+([0-9]+)\.([0-9]+)\. ]] ||
-    (( BASH_REMATCH[1] < 2 || (BASH_REMATCH[1] == 2 && BASH_REMATCH[2] < 3) )); then
-    echo "FelisMusic requires Deno 2.3 or newer for YouTube playback." >&2
-    echo "Install or update Deno, then run this installer again:" >&2
-    echo "https://docs.deno.com/runtime/getting_started/installation/" >&2
-    exit 1
-fi
+python3 -B "$source_dir/desktop/felismusic_gui/install_check.py"
 
 mkdir -p -- "$(dirname -- "$install_dir")" "$applications_dir"
 mkdir -- "$install_dir"

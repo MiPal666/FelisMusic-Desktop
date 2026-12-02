@@ -1504,13 +1504,32 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 spacing: 3
 
-                Label {
+                Row {
                     Layout.fillWidth: true
-                    text: title
-                    color: "white"
-                    font.pixelSize: 15
-                    font.bold: true
-                    elide: Text.ElideRight
+                    Layout.minimumWidth: 0
+                    spacing: 5
+
+                    Label {
+                        id: trackTitle
+                        width: Math.min(implicitWidth, Math.max(0, parent.width
+                                        - (queueLikeMark.visible ? queueLikeMark.implicitWidth + parent.spacing : 0)))
+                        text: trackDelegate.title
+                        color: "white"
+                        font.pixelSize: 15
+                        font.bold: true
+                        elide: Text.ElideRight
+                    }
+
+                    Label {
+                        id: queueLikeMark
+                        objectName: "queueLikeMark"
+                        anchors.verticalCenter: trackTitle.verticalCenter
+                        visible: trackDelegate.sourceKey === "playing" && trackDelegate.likeStatus === "LIKE"
+                        text: "♥"
+                        Accessible.name: qsTr("Oblíbená")
+                        color: "#b9b0ff"
+                        font.pixelSize: 13
+                    }
                 }
                 Label {
                     Layout.fillWidth: true

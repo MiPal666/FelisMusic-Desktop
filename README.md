@@ -13,6 +13,12 @@ while keeping the current queue, track, playback position, and pause state.
 - Control playback with desktop media keys through MPRIS.
 - Use the app in English or Czech.
 
+## New in 1.0.5
+
+- The queue displays a heart next to liked tracks and updates it when their rating changes.
+- The ZIP installer checks all system prerequisites before installation and prints distribution-specific commands for missing packages. D-Bus uses the system package instead of compiling dbus-python with pip.
+- Installation and local playback verified on clean openSUSE Tumbleweed and Debian 13 virtual machines.
+
 ## New in 1.0.4
 
 - Updated bundled yt-dlp to 2026.11.23 to fix YouTube playback failures in AppImage.
@@ -35,14 +41,14 @@ while keeping the current queue, track, playback position, and pause state.
 - About dialog with version, license, and project links.
 - Artist details use the original YouTube Music order by default.
 
-## Install FelisMusic Desktop 1.0.4
+## Install FelisMusic Desktop 1.0.5
 
 ### AppImage
 
-Download `FelisMusic-1.0.4-x86_64.AppImage` from [GitHub Releases](https://github.com/MiPal666/FelisMusic-Desktop/releases), make it executable and run it. Python, Qt, GStreamer and Deno are bundled; a supported system browser is needed for sign-in. Tested on Debian 13.7 (GNOME) and openSUSE Tumbleweed (KDE), including Cast and MPRIS/Bluetooth controls. Compatibility with older systems has not been established.
+Download `FelisMusic-1.0.5-x86_64.AppImage` from [GitHub Releases](https://github.com/MiPal666/FelisMusic-Desktop/releases), make it executable and run it. Python, Qt, GStreamer and Deno are bundled; a supported system browser is needed for sign-in. Tested on Debian 13.7 (GNOME) and openSUSE Tumbleweed (KDE), including Cast and MPRIS/Bluetooth controls. Compatibility with older systems has not been established.
 
 ```sh
-chmod +x FelisMusic-1.0.4-x86_64.AppImage && ./FelisMusic-1.0.4-x86_64.AppImage
+chmod +x FelisMusic-1.0.5-x86_64.AppImage && ./FelisMusic-1.0.5-x86_64.AppImage
 ```
 
 ### ZIP installer
@@ -50,11 +56,21 @@ chmod +x FelisMusic-1.0.4-x86_64.AppImage && ./FelisMusic-1.0.4-x86_64.AppImage
 Installation, launch from the application menu, and local playback were tested on
 openSUSE Tumbleweed with KDE and Debian 13.7 with GNOME 48.
 
-1. Install Python 3 with virtual environment support, PyGObject, and GStreamer 1.0.
-   On Debian, install `python3-venv` if virtual environment support is missing.
-2. Install Deno 2.3 or newer. A system RPM was tested on Tumbleweed and a
-   per-user installation on Debian. See the [Deno installation guide](https://docs.deno.com/runtime/getting_started/installation/).
-3. Download `FelisMusic-1.0.4-linux-installer.zip` from [GitHub Releases](https://github.com/MiPal666/FelisMusic-Desktop/releases).
+Other distributions may work when the prerequisites are met, but have not been
+tested. The installer performs the same prerequisite checks on every distribution;
+package installation commands are provided for Debian and openSUSE Tumbleweed.
+
+1. Install Python 3 with virtual environment support, system PyGObject and dbus-python,
+   and GStreamer 1.0 with its introspection data and audio plugins. On Debian,
+   `python3-venv` provides the missing virtual environment support. The installer
+   checks these prerequisites and prints commands for missing packages on Debian
+   and openSUSE Tumbleweed. Run those package commands separately; run the
+   FelisMusic installer as your regular user. No compiler is needed for dbus-python.
+2. Install Deno 2.3 or newer for your user account using the
+   [Deno installation guide](https://docs.deno.com/runtime/getting_started/installation/).
+   The installer prints the official installation command if Deno is missing;
+   it does not assume that Deno is available in your distribution repositories.
+3. Download `FelisMusic-1.0.5-linux-installer.zip` from [GitHub Releases](https://github.com/MiPal666/FelisMusic-Desktop/releases).
    Extract it and run `bash install.sh` from the `FelisMusic-Installer` directory without `sudo`.
 4. Open FelisMusic from the application menu and sign in. You can delete the extracted folder after installation.
 

@@ -2,4 +2,5 @@ PySide6
 ytmusicapi
 yt-dlp[default]
 PyChromecast
-dbus-python
+# PyGObject and dbus-python use the system packages via --system-site-packages.
+# install.sh checks them before creating the environment; no compiler is needed.

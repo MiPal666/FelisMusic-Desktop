@@ -1,5 +1,48 @@
 # FelisMusic Desktop – aktuální stav
 
+## Desktop 1.0.5 – uživatelsky přijato, příprava vydání (2026-12-02)
+
+- Převzat desktopový patch felismusic-desktop-srdicko-ve-fronte.patch.
+  U názvu skladby ve Frontě se při likeStatus LIKE zobrazí malé fialové ♥.
+  Indikátor je pouze informační, ostatní seznamy se nemění. Dlouhý název
+  ponechá místo srdíčku; indikátor reaguje na změnu role modelu.
+- Ověřeno 9 existujících testů hodnocení. Skutečné QML bez sítě ověřilo
+  LIKE/INDIFFERENT/DISLIKE, dlouhý název a živou změnu hodnocení, bez varování.
+- Michal potvrdil funkční srdíčko v reálné Frontě. Verze GUI i jádra
+  zvýšená na 1.0.5.
+- Opraven instalátor po hlášení z Ťapky; SFOS nebyl upraven.
+- Výpisy čistých VM: openSUSE Python 3.13.18 má venv/ensurepip/gi/dbus,
+  chybí Gst typelib a Deno; Debian 13 Python 3.13.5 má gi/dbus a všech
+  pět kontrolovaných Gst elementů, chybí ensurepip a Deno.
+- install_check.py agreguje chybějící moduly, Gst typelib/elementy a Deno
+  před vytvořením cílového adresáře; nabídne příkazy pro danou distribuci.
+  requirements-gui.txt už neinstaluje dbus-python z pip; systémový import
+  je povinně ověřený a sdílený přes --system-site-packages.
+- Sedm nových testů kontrol prošlo, shell syntaxe a reálná kontrola Kočičky
+  také. README CS/EN aktualizované. Připraven testovací ZIP test1 pro čisté VM;
+  původní test1 pak prošel kontrolou na obou VM.
+
+- Test1: oba čisté systémy vypsaly očekávané chybějící závislosti.
+  Po doplnění na openSUSE selhal závěrečný import Qt na libgthread-2.0.so.0.
+  RPM vlastnictví na Kočičce potvrzuje balíček libgthread-2_0-0. Test2
+  kontroluje načtení knihovny před instalací; odstraněn neplatný předpoklad
+  dostupnosti deno přes zypper, nabízí oficiální uživatelský instalátor.
+  Osm testů kontrol prošlo, reálná kontrola Kočičky a shell syntaxe také.
+
+- Michal potvrdil instalaci a spuštění test2 na openSUSE po doplnění
+  libgthread-2_0-0 a instalaci na Debianu napoprvé po doplnění předpokladů.
+  Na obou VM bez kompilace dbus-python. Michal následně výslovně potvrdil
+  přehrávání skladeb na obou VM a schválil přípravu vydání.
+- Návody CS/EN popisují i neotestované distribuce: kontrola závislostí platí
+  všude, konkrétní balíčkové příkazy jen pro podporované systémy.
+- Závěrečná sada: 822 testů OK, 3 D-Bus přeskočené, s ytmusicapi 1.12.3
+  načteným pro testy z /tmp; běžné env není změněné. Syntaxe shellu
+  a git diff --check OK. Porovnání s test2 potvrdilo nezměněný instalační
+  i aplikační kód (35 souborů); finální balík doplňuje dokumentaci.
+- Finální ZIP, podklady pro AppImage a dvojjazyčné release notes připravené.
+  AppImage 1.0.5 musí Michal sestavit na Debian1. Commit, tag a publikaci
+  do GitHub Releases provede Michal.
+
 ## Desktop 1.0.4 – uživatelsky přijato, připravené k vydání (2026-11-25)
 
 - Kočička používala yt-dlp 2026.10.26, funkční čerstvá instalace Debianu
